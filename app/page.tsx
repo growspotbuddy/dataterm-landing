@@ -134,69 +134,58 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right column — dimmed second session */}
-            <div style={{ padding: '40px 38px 32px', borderLeft: '1px solid #141418', opacity: 0.38, overflow: 'hidden' }}>
-              <div style={{ marginBottom: 18 }}>
-                <div style={{ fontSize: 12, color: '#2a2a30', lineHeight: 1.4 }}>{'// ────────────────────────────────────'}</div>
-                <div style={{ fontSize: 12, color: '#2a2a30', lineHeight: 1.4, marginTop: 3 }}>{'// session-2 · fetch-pricing + lookalike'}</div>
-                <div style={{ fontSize: 12, color: '#2a2a30', lineHeight: 1.4 }}>{'// ────────────────────────────────────'}</div>
+            {/* Right column — pricing panel */}
+            <div style={{ padding: '40px 44px 40px', borderLeft: '1px solid #1c1c22', display: 'flex', flexDirection: 'column' }}>
+
+              <div style={{ fontSize: 11, color: '#c8541a', letterSpacing: '0.04em', marginBottom: 20, opacity: 0.6 }}>
+                {'// ─── pricing ───────────────────────────────────────'}
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'flex-start', marginBottom: 1, fontSize: 13.5, lineHeight: 1.5 }}>
-                <span style={{ color: '#5a2a0d', marginRight: 10, fontWeight: 600 }}>&gt;</span>
-                <span style={{ color: '#2a2a2d' }}>dataterm fetch-pricing</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'flex-start', marginBottom: 1, fontSize: 13.5, lineHeight: 1.5, paddingLeft: 22 }}>
-                <span style={{ color: '#6e6b65' }}>--domain</span>
-                <span style={{ color: '#bab6b0' }}>&nbsp;notion.so</span>
+              <div style={{ fontSize: 11, color: '#c8541a', letterSpacing: '0.04em', marginBottom: 18, opacity: 0.5 }}>
+                {'// closed beta'}
               </div>
 
-              <div style={{ height: 12 }} />
-
-              <div style={{ display: 'flex', alignItems: 'flex-start', marginBottom: 1, fontSize: 13.5, lineHeight: 1.5 }}>
-                <span style={{ color: '#3a5a3a', fontWeight: 600 }}>&#x2713;&nbsp; Retrieved /pricing &mdash; 3 tiers found</span>
+              <div style={{ marginBottom: 6 }}>
+                <span style={{ fontSize: 36, fontWeight: 700, color: '#f0ede8', letterSpacing: '-0.01em' }}>$599</span>
+                <span style={{ color: '#3a3a3d', fontSize: 14, margin: '0 6px' }}>/</span>
+                <span style={{ color: '#6e6b65', fontSize: 14 }}>month</span>
               </div>
 
-              <div style={{ height: 8 }} />
-
-              <div style={{ fontSize: 12.5, lineHeight: 1.65, paddingLeft: 20, color: '#2a2a2d', opacity: 0.6 }}>
-                <div>{'<section class="pricing">'}</div>
-                <div>&nbsp;&nbsp;{'<div class="plan">'}</div>
-                <div>&nbsp;&nbsp;&nbsp;&nbsp;Free &nbsp;&middot;&nbsp; Plus $10 &nbsp;&middot;&nbsp; Business $20</div>
-                <div>&nbsp;&nbsp;{'</div>'}</div>
-                <div>{'</section>'}</div>
+              <div style={{ fontSize: 12, color: '#3a3a3d', letterSpacing: '0.02em', marginBottom: 20 }}>
+                {'// unlimited — no credits, no overage'}
               </div>
 
-              <div style={{ height: 18 }} />
-
-              <div style={{ display: 'flex', alignItems: 'flex-start', marginBottom: 1, fontSize: 13.5, lineHeight: 1.5 }}>
-                <span style={{ color: '#5a2a0d', marginRight: 10, fontWeight: 600 }}>&gt;</span>
-                <span style={{ color: '#2a2a2d' }}>dataterm lookalike --seed notion.so --limit 50</span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 7, marginBottom: 28 }}>
+                {[
+                  'unlimited searches',
+                  'domain footprint search',
+                  'pricing HTML live-fetch (Pro)',
+                  'lookalike / similar-company',
+                  'MCP-native · Claude Code ready',
+                ].map((feature, i) => (
+                  <div key={i} style={{ fontSize: 13, color: '#7ab87a', lineHeight: 1.5 }}>
+                    &#x2713;&nbsp; {feature}
+                  </div>
+                ))}
               </div>
 
-              <div style={{ height: 12 }} />
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: 9, color: '#2a2a2d', fontSize: 13, opacity: 0.4, marginBottom: 8 }}>
-                <span style={{ color: '#5a2a0d', display: 'inline-block' }}>&#x27F3;</span>
-                <span>Matching web footprint signals&hellip;</span>
+              <div style={{ fontSize: 12, color: '#3a3a3d', marginBottom: 14 }}>
+                &gt; dataterm plan --upgrade
               </div>
 
-              {[
-                { idx: '01', domain: 'coda.io', cat: 'productivity', rel: 'sim 0.94' },
-                { idx: '02', domain: 'craft.do', cat: 'productivity', rel: 'sim 0.89' },
-                { idx: '03', domain: 'slite.com', cat: 'docs · teams', rel: 'sim 0.85' },
-              ].map((r, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', marginBottom: 1, fontSize: 13, opacity: 0.4 }}>
-                  <span style={{ color: '#2e2e35', flex: '0 0 28px', fontSize: 11 }}>{r.idx}</span>
-                  <span style={{ color: '#3a5a3a', fontWeight: 600, flex: '0 0 160px' }}>{r.domain}</span>
-                  <span style={{ color: '#5a5a60', flex: '0 0 140px', fontSize: 12.5 }}>{r.cat}</span>
-                  <span style={{ color: '#2e2e35', fontSize: 11.5 }}>{r.rel}</span>
-                </div>
-              ))}
-
-              <div style={{ color: '#2e2e35', fontSize: 12, fontStyle: 'italic', paddingLeft: 28, opacity: 0.4, marginTop: 2 }}>
-                &hellip; 47 more
+              <div>
+                <a href="/pricing" style={{
+                  display: 'inline-flex', alignItems: 'center',
+                  background: '#c8541a', color: '#fff',
+                  fontFamily: 'inherit',
+                  fontSize: 13, fontWeight: 600,
+                  padding: '10px 22px', borderRadius: 4,
+                  textDecoration: 'none', letterSpacing: '0.04em',
+                }}>
+                  &gt; GET API ACCESS
+                </a>
               </div>
+
             </div>
           </div>
         </div>
